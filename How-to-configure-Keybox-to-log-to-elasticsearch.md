@@ -20,23 +20,23 @@ and defining the auditLogAppender property
 https://github.com/skavanagh/KeyBox/blob/master/src/main/resources/log4j2.xml 
 and looking at lines 14-26 (which are)
 
-`  <!-- Alternative login audit appender example`
-        `<File name="login-appender" fileName="/var/log/keybox-login-audit.log" append="true">`
-           `<PatternLayout pattern="%d %-5p %c{1} - %m%n"/>`
-        `</File>`
-        `-->`
-        `<!-- System audit example using logstash`
-        `<Socket name="logstash-socket-appender" host="127.0.0.1" port="5300">`
-            `<SerializedLayout/>`
-        `</Socket>`
-        `-->`
-    `</Appenders>`
+<!-- Alternative login audit appender example
+        <File name="login-appender" fileName="/var/log/keybox-login-audit.log" append="true">
+           <PatternLayout pattern="%d %-5p %c{1} - %m%n"/>
+        </File>
+        -->
+        <!-- System audit example using logstash
+        <Socket name="logstash-socket-appender" host="127.0.0.1" port="5300">
+            <SerializedLayout/>
+        </Socket>
+        -->
+    </Appenders>
 
-    `<Loggers>`
-        `<!-- System audit example using logstash`
-        `<Logger name="com.keybox.manage.util.SystemAudit" level="info" additivity="false">`
-            `<AppenderRef ref="logstash-socket-appender"/>`
-        `</Logger>`
+    <Loggers>
+        <!-- System audit example using logstash
+        <Logger name="com.keybox.manage.util.SystemAudit" level="info" additivity="false">
+            <AppenderRef ref="logstash-socket-appender"/>
+        </Logger>
 
 I guess I remove the <!--??
 

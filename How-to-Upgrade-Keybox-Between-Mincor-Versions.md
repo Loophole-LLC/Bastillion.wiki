@@ -1,5 +1,3 @@
-# How to Upgrade Keybox between minor Versions
-
 Upgrading Keybox between versions requires a lot of care. Here are the steps to have a successful upgrade:
 
 ## Stop THE DAEMON FIRST
